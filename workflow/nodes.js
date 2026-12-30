@@ -1,8 +1,9 @@
 // The n8n workflow, written as code. See build.js for how it becomes a JSON file.
 
+// The columns a seller reads come first, the ones only the workflow needs come last.
 const COLUMNS = [
-  'order_id', 'order_number', 'ordered_at', 'status', 'reason', 'result', 'customer',
-  'phone', 'address', 'items', 'total', 'message', 'whatsapp', 'cart_key',
+  'order_number', 'status', 'reason', 'result', 'customer', 'phone', 'address', 'items',
+  'total', 'message', 'whatsapp', 'ordered_at', 'order_id', 'cart_key',
 ];
 
 /** One condition for an IF node: both texts are equal and not empty. */

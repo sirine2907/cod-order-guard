@@ -32,7 +32,9 @@ WooCommerce > Settings > Advanced > Webhooks > Add webhook:
 | Secret | the same text as the Hmac Secret |
 | API version | WP REST API Integration v3 |
 
-WordPress does not call local addresses. If both the shop and n8n run on your computer, copy `wordpress/local-webhook.php` to `wp-content/mu-plugins/` on the local shop and use `http://127.0.0.1:5678/...` as the address.
+WooCommerce sends webhooks from a background queue, so an order can take a minute or more to arrive on a quiet shop. A real cron job for `wp-cron.php` keeps it regular.
+
+WordPress does not call local addresses. If both the shop and n8n run on your computer, copy `wordpress/local-webhook.php` to `wp-content/mu-plugins/` on the local shop and use `http://localhost:5678/webhook/cod-order` as the address. If deliveries fail, read WooCommerce > Status > Logs > webhooks-delivery.
 
 ## 4. Every day
 

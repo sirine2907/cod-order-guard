@@ -53,3 +53,9 @@ test('the files hold no key or credential', () => {
     assert.equal(/sk-ant|"credentials"/.test(JSON.stringify(load(name))), false);
   }
 });
+
+test('the sheet template has a column for every field of a row', () => {
+  const template = fs.readFileSync(path.join(__dirname, '..', 'docs', 'sheet-template.csv'), 'utf8').trim().split(',');
+  const row = runOrder(load('cod-order-guard.json'), wooOrder(), [{}], reply);
+  assert.deepEqual([...Object.keys(row), 'result'].sort(), [...template].sort());
+});

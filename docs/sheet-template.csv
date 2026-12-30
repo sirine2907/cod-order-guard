@@ -1,1 +1,1 @@
-order_id,order_number,ordered_at,status,reason,result,customer,phone,address,items,total,message,whatsapp,cart_key
+order_number,status,reason,result,customer,phone,address,items,total,message,whatsapp,ordered_at,order_id,cart_key

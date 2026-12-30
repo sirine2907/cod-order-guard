@@ -379,15 +379,7 @@
         "columns": {
           "column": [
             {
-              "name": "order_id",
-              "type": "string"
-            },
-            {
               "name": "order_number",
-              "type": "string"
-            },
-            {
-              "name": "ordered_at",
               "type": "string"
             },
             {
@@ -428,6 +420,14 @@
             },
             {
               "name": "whatsapp",
+              "type": "string"
+            },
+            {
+              "name": "ordered_at",
+              "type": "string"
+            },
+            {
+              "name": "order_id",
               "type": "string"
             },
             {

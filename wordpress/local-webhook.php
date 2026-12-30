@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_filter(
 	'http_request_host_is_external',
 	function ( $external, $host ) {
-		return '127.0.0.1' === $host ? true : $external;
+		return in_array( $host, array( 'localhost', '127.0.0.1' ), true ) ? true : $external;
 	},
 	10,
 	2
@@ -26,7 +26,7 @@ add_filter(
 add_filter(
 	'http_allowed_safe_ports',
 	function ( $ports, $host ) {
-		if ( '127.0.0.1' === $host ) {
+		if ( in_array( $host, array( 'localhost', '127.0.0.1' ), true ) ) {
 			$ports[] = 5678;
 		}
 		return $ports;
