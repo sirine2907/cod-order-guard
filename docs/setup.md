@@ -18,7 +18,7 @@ Keep the names in the first row as they are. The workflow finds the columns by n
 3. **Ask Claude**: create a *Header Auth* credential with the name `x-api-key` and your Claude API key as the value.
 4. **Get past orders** and **Save row**: connect your Google account and choose your sheet and the `orders` tab.
 5. **Settings**: shop name, AI model, and the limits for large orders and double orders.
-6. Publish the workflow and copy the *production* URL of the **New order** node.
+6. If the demo version is published in the same n8n, unpublish it first: both use the same address. Publish the workflow and copy the *production* URL of the **New order** node.
 
 ## 3. The shop
 
