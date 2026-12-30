@@ -34,7 +34,8 @@ function buildRow(order, check, aiResponse, settings) {
     reason: reasons.join('; ') || (check.known_customer ? 'known customer, nothing to report' : 'nothing to report'),
     customer: order.customer,
     phone: order.phone,
-    address: [order.address, order.city, order.governorate].filter(Boolean).join(', '),
+    // The city and the governorate often have the same name: write it once.
+    address: [...new Set([order.address, order.city, order.governorate])].filter(Boolean).join(', '),
     items: order.items,
     total: order.total,
     message,

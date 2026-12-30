@@ -16,6 +16,7 @@ test('a good order keeps the AI message and gets a WhatsApp link', () => {
   const result = row(wooOrder(), aiReply({ address_ok: true, address_problem: '', message }));
   assert.equal(result.status, 'ready to confirm');
   assert.equal(result.message, message);
+  assert.equal(result.address, '12 rue de Monastir, Sousse');
   assert.equal(result.whatsapp, `https://wa.me/21622123456?text=${encodeURIComponent(message)}`);
 });
 

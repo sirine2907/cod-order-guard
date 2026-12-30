@@ -194,6 +194,25 @@ return [{ json: buildRow(order, check, $input.first().json, $('Settings').first(
     { name: 'Save row', position: [2200, -120], ...retry, ...saveRow },
   ];
 
+  if (demo) {
+    nodes.push(
+      { name: 'Start here once', type: 'n8n-nodes-base.manualTrigger', typeVersion: 1, position: [0, 360], parameters: {} },
+      {
+        name: 'Create the table',
+        type: 'n8n-nodes-base.dataTable',
+        typeVersion: 1.1,
+        position: [220, 360],
+        parameters: {
+          resource: 'table',
+          operation: 'create',
+          tableName: 'cod_orders',
+          columns: { column: COLUMNS.map((name) => ({ name, type: name === 'total' ? 'number' : 'string' })) },
+          options: { createIfNotExists: true },
+        },
+      },
+    );
+  }
+
   const to = (...names) => names.map((node) => ({ node, type: 'main', index: 0 }));
   return {
     name: demo ? 'COD order guard (demo)' : 'COD order guard',
@@ -210,6 +229,7 @@ return [{ json: buildRow(order, check, $input.first().json, $('Settings').first(
       'Check the rules': { main: [to('Ask Claude')] },
       'Ask Claude': { main: [to('Decide')] },
       Decide: { main: [to('Save row')] },
+      ...(demo ? { 'Start here once': { main: [to('Create the table')] } } : {}),
     },
     settings: { executionOrder: 'v1', timezone: 'Africa/Tunis' },
   };
